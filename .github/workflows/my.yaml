@@ -3,8 +3,8 @@ name: Airflow CICD
 on:
   push:
     branches:
-      -dev
-      -main
+      - dev
+      - main
 jobs:
   upload-to-dev:
     if: github.ref == 'refs/heads/dev'
