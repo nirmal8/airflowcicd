@@ -14,7 +14,7 @@ default_args = {
     'start_date': datetime(2026, 12, 22),
 }
 dag = DAG(
-    dag_id = "airflow_cicd_project"
+    dag_id = "airflow_cicd_project",
     default_args = default_args,
     schedule = None,
     catchup = False
