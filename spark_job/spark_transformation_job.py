@@ -14,7 +14,7 @@ def main(env,gcs_bucket,bq_project,bq_dataset,transformed_table,route_insights_t
         logger.info("Spark session created")
         input_path = f"gs://{gcs_bucket}/source-{env}"
         logger.info(f"input path - {input_path}")
-        data = spark.read.csv(input_path,header = True,inferSchema)
+        data = spark.read.csv(input_path,header = True,inferSchema = True)
         transformed_data = data.withColumn("is_weekend",when(col("flight_day").isin("Sat","Sun"),lit(1)).otherwise(lit(0))).withColumn(
             "lead_time_category", when(col("purchase_lead") < 7, lit("Last-Minute"))
                                   .when((col("purchase_lead") >= 7) & (col("purchase_lead") < 30), lit("Short-Term"))
