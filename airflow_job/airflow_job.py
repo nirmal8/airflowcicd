@@ -30,6 +30,7 @@ origin_insights_table = tables["origin_insights_table"]
 batch_id = f"airflow-cicd-batch-{env}-{str(uuid.uuid4())[:8]}"
 file_sensor = GCSObjectExistenceSensor(
     dag = dag,
+    task_id = "filesensortask",
     bucket = gcs_bucket,
     object = f"source-{env}/flight_booking.csv",
     google_cloud_conn_id="google_cloud_default",
