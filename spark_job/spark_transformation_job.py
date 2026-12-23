@@ -1,6 +1,6 @@
 import argparse
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import col,count,avg,when,lit
+from pyspark.sql.functions import col,count,avg,when,lit,expr
 import logging
 import sys
 logging.basicConfig(
@@ -47,7 +47,7 @@ def main(env,gcs_bucket,bq_project,bq_dataset,transformed_table,route_insights_t
             .mode("overwrite") \
             .save()
     except Exception as e:
-        looger.error(f"error occured: {e}")
+        logger.error(f"error occured: {e}")
         sys.exit(1)
     finally:
         spark.stop()
